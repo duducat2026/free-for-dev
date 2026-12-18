@@ -6,33 +6,34 @@
     <meta charset="UTF-8">
 
     <!-- HTML Meta Tags -->
-    <title>Free for Developers</title>
+    <title>开发者免费资源大全 - Free for Developers</title>
     <meta name="description" content="Developers and Open Source authors now have a massive amount of services offering free tiers, but it can be hard to find them all to make informed decisions.">
 
     <!-- Google / Search Engine Tags -->
     <meta itemprop="name" content="Free for Developers">
     <meta itemprop="description" content="Developers and Open Source authors now have a massive amount of services offering free tiers, but it can be hard to find them all to make informed decisions.">
-    <meta itemprop="image" content="https://raw.githubusercontent.com/ripienaar/free-for-dev/master/logo.webp">
+    <meta itemprop="image" content="https://tool.jiuchongju.com/logo.webp">
 
     <!-- Facebook Meta Tags -->
     <meta property="og:url" content="https://free-for.dev">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Free for Developers">
     <meta property="og:description" content="Developers and Open Source authors now have a massive amount of services offering free tiers, but it can be hard to find them all to make informed decisions.">
-    <meta property="og:image" content="https://raw.githubusercontent.com/ripienaar/free-for-dev/master/logo.webp">
+    <meta property="og:image" content="https://tool.jiuchongju.com/logo.webp">
 
     <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Free for Developers">
     <meta name="twitter:description" content="Developers and Open Source authors now have a massive amount of services offering free tiers, but it can be hard to find them all to make informed decisions.">
-    <meta name="twitter:image" content="https://raw.githubusercontent.com/ripienaar/free-for-dev/master/logo.webp">
+    <meta name="twitter:image" content="https://tool.jiuchongju.com/logo.webp">
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify/themes/vue.css">
-    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify-darklight-theme@latest/dist/style.min.css" title="docsify-darklight-theme" type="text/css">
+    <!-- Stylesheets（本地化，不依赖外部 CDN；版本见 vendor/VERSIONS.md） -->
+    <link rel="stylesheet" href="vendor/vue.css">
+    <link rel="stylesheet" href="vendor/style.min.css" title="docsify-darklight-theme" type="text/css">
 
     <!-- Favicon -->
-    <link rel="icon" href="logo.webp" type="image/gif">
+    <link rel="icon" href="logo.webp" type="image/webp">
+    <link rel="alternate icon" href="favicon.ico" type="image/x-icon">
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DLYKZXPL9J"></script>
@@ -46,31 +47,165 @@
   </head>
 
   <body>
-    <noscript>This page requires JavaScript to work, please enable it or read <a href="https://github.com/ripienaar/free-for-dev">here</a>.</noscript>
+    <noscript>This page requires JavaScript to work, please enable it.</noscript>
 
     <div id="app">Loading...</div>
 
     <script>
-      window.$docsify = {
-        name: "Free for Developers",
-        repo: "ripienaar/free-for-dev",
-        search: ["/"],
-        darklightTheme: {
-          siteFont : "Source Sans Pro, Helvetica Neue",
-          defaultTheme : "light",
-          codeFontFamily : "Roboto Mono, Monaco, courier, monospace",
-          bodyFontSize: "15px"
+      (function () {
+        // 语言偏好：分享链接的 ?lang= 参数优先，其次 localStorage，默认中文
+        var urlLang = new URLSearchParams(location.search).get("lang");
+        if (urlLang === "en" || urlLang === "zh") localStorage.setItem("ffdev-lang", urlLang);
+        var lang = localStorage.getItem("ffdev-lang") || "zh";
+        var isZh = lang !== "en";
+        document.title = isZh ? "开发者免费资源大全 - Free for Developers" : "Free for Developers";
+
+        window.$docsify = {
+          name: isZh ? "开发者免费资源大全" : "Free for Developers",
+          homepage: isZh ? "README.zh-CN.md" : "README.md",
+          search: ["/"],
+          darklightTheme: {
+            siteFont : "Source Sans Pro, Helvetica Neue",
+            defaultTheme : "light",
+            codeFontFamily : "Roboto Mono, Monaco, courier, monospace",
+            bodyFontSize: "15px"
+          },
+          plugins: [
+            function (hook, vm) {
+              // 当前页面是否中文（#/README 等路由也正确）
+              function isZhPage() {
+                return /zh-CN/.test(vm.route.file || "") || (vm.route.file === "/" && isZh);
+              }
+              // 轻提示
+              function toast(msg) {
+                var t = document.getElementById("share-toast");
+                if (!t) {
+                  t = document.createElement("div");
+                  t.id = "share-toast";
+                  document.body.appendChild(t);
+                }
+                t.textContent = msg;
+                t.classList.add("show");
+                clearTimeout(t._timer);
+                t._timer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+              }
+              // 分享链接：保留当前 hash 路由（定位到同一章节），英文页携带 ?lang=en
+              function shareUrl() {
+                var url = location.origin + location.pathname;
+                if (!isZhPage()) url += "?lang=en";
+                return url + (location.hash || "#/");
+              }
+              function copyText(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                  return navigator.clipboard.writeText(text);
+                }
+                return new Promise(function (resolve, reject) {
+                  var ta = document.createElement("textarea");
+                  ta.value = text;
+                  ta.style.position = "fixed";
+                  ta.style.opacity = "0";
+                  document.body.appendChild(ta);
+                  ta.select();
+                  try { document.execCommand("copy") ? resolve() : reject(); } catch (e) { reject(e); }
+                  document.body.removeChild(ta);
+                });
+              }
+              hook.doneEach(function () {
+                var btn = document.getElementById("lang-switch");
+                if (!btn) {
+                  btn = document.createElement("button");
+                  btn.id = "lang-switch";
+                  btn.type = "button";
+                  btn.addEventListener("click", function () {
+                    localStorage.setItem("ffdev-lang", isZhPage() ? "en" : "zh");
+                    location.hash = "#/";
+                    location.reload();
+                  });
+                  document.body.appendChild(btn);
+
+                  var share = document.createElement("button");
+                  share.id = "share-btn";
+                  share.type = "button";
+                  share.addEventListener("click", function () {
+                    var url = shareUrl();
+                    var zh = isZhPage();
+                    // 移动端优先系统原生分享面板，不支持时回退复制链接
+                    if (navigator.share) {
+                      navigator.share({ title: document.title, url: url }).catch(function () {});
+                    } else {
+                      copyText(url).then(function () {
+                        toast(zh ? "链接已复制，快去分享给小伙伴吧" : "Link copied, ready to share");
+                      }).catch(function () {
+                        toast(zh ? "复制失败，请手动复制地址栏链接" : "Copy failed, please copy the address bar URL");
+                      });
+                    }
+                  });
+                  document.body.appendChild(share);
+                }
+                // 按当前页面语言显示目标语言与分享文案
+                var zhPage = isZhPage();
+                btn.textContent = zhPage ? "English" : "中文";
+                btn.title = zhPage ? "Switch to English" : "切换到中文";
+                var share = document.getElementById("share-btn");
+                share.textContent = zhPage ? "分享" : "Share";
+                share.title = zhPage ? "分享当前页面链接" : "Share this page link";
+              });
+            }
+          ]
         }
-      }
+      })();
     </script>
 
-    <script src="//cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js"></script>
-    <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
-    <script src="//cdn.jsdelivr.net/npm/docsify-darklight-theme@latest/dist/index.min.js" type="text/javascript"></script>
+    <script src="vendor/docsify.min.js"></script>
+    <script src="vendor/search.min.js"></script>
+    <script src="vendor/index.min.js" type="text/javascript"></script>
 
     <style>
       blockquote:first-of-type {
         background-color: rgba(235, 248, 242, 0.363);
+      }
+      /* 右上角按钮组：分享 + 中英文切换（主题切换按钮左侧） */
+      #lang-switch, #share-btn {
+        position: fixed;
+        top: 12px;
+        z-index: 20;
+        padding: 3px 12px;
+        font-size: 13px;
+        line-height: 1.4;
+        cursor: pointer;
+        border-radius: 14px;
+        border: 1px solid var(--borderColor, #eee);
+        background-color: var(--background, #fff);
+        color: var(--textColor, #34495e);
+        transition: color .2s, border-color .2s;
+      }
+      #lang-switch { right: 48px; }
+      #share-btn { right: 128px; }
+      #lang-switch:hover, #share-btn:hover {
+        color: var(--accent, #42b983);
+        border-color: var(--accent, #42b983);
+      }
+      /* 分享复制成功轻提示 */
+      #share-toast {
+        position: fixed;
+        left: 50%;
+        bottom: 40px;
+        transform: translateX(-50%) translateY(10px);
+        z-index: 30;
+        padding: 8px 18px;
+        font-size: 14px;
+        border-radius: 18px;
+        border: 1px solid var(--borderColor, #eee);
+        background-color: var(--background, #fff);
+        color: var(--textColor, #34495e);
+        box-shadow: 0 2px 12px rgba(0, 0, 0, .15);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s, transform .25s;
+      }
+      #share-toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
       }
     </style>
   </body>

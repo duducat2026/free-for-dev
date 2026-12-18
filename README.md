@@ -6,9 +6,9 @@ This is a list of software (SaaS, PaaS, IaaS, etc.) and other offerings with fre
 
 The scope of this particular list is limited to things that infrastructure developers (System Administrators, DevOps Practitioners, etc.) are likely to find useful. We love all the free services out there, but it would be good to keep it on topic. It's a grey line sometimes, so this is opinionated; please don't feel offended if I don't accept your contribution.
 
-This list results from Pull Requests, reviews, ideas, and work done by 1600+ people. You can also help by sending [Pull Requests](https://github.com/ripienaar/free-for-dev) to add more services or remove ones whose offerings have changed or been retired.
+This list results from Pull Requests, reviews, ideas, and work done by 1600+ people. Contributions are welcome to add more services or remove ones whose offerings have changed or been retired.
 
-[![Track Awesome List](https://www.trackawesomelist.com/badge.svg)](https://www.trackawesomelist.com/ripienaar/free-for-dev)
+[![Track Awesome List](vendor/badge-trackawesomelist.svg)](https://www.trackawesomelist.com/ripienaar/free-for-dev)
 
 **NOTE**: This list is only for as-a-Service offerings, not for self-hosted software. To be eligible, a service must offer a free tier, not just a free trial. The free tier must be for at least a year if it is time-bucketed. We also consider the free tier from a security perspective, so SSO is fine, but I will not accept services that restrict TLS to paid-only tiers.
 
@@ -72,6 +72,7 @@ This list results from Pull Requests, reviews, ideas, and work done by 1600+ peo
   * [Commenting Platforms](#commenting-platforms)
   * [Remote Desktop Tools](#remote-desktop-tools)
   * [Other Free Resources](#other-free-resources)
+  * [Zhouyi and Astrology Zone](#zhouyi-and-astrology-zone)
 
 ## Major Cloud Providers
 
@@ -1842,5 +1843,18 @@ Update Time, five active automations, webhooks.
   * [SimpleRestore](https://simplerestore.io) - Hassle-free MySQL backup restoration. Restore MySQL backups to any remote database without code or a server.
   * [SnapShooter](https://snapshooter.com/) - Backup solution for DigitalOcean, AWS, LightSail, Hetzner, and Exoscale, with support for direct database, file system and application backups to s3 based storage. Provides a free plan with daily backups for one resource.
   * [VPS Snaps](https://vpssnaps.com) - Automated server backups and snapshots across 8 cloud providers, stored in your own bucket or Google Drive. Free plan: 1 server, daily backups, no credit card.
+
+**[⬆️ Back to Top](#table-of-contents)**
+
+## Zhouyi and Astrology Zone
+
+Navigation of the Jiuchongju (jiuchongju.com) family of sites, covering Zhouyi destiny analysis, astrology charts, almanac calendars and developer tools. All free to use online.
+
+  * [Jiuchongju Main Site](https://www.jiuchongju.com) - Portal for Zhouyi destiny studies, astrology chart plotting and classical divination books.
+  * [Free Online Fortune Telling](https://iching.jiuchongju.com) - Zhouyi-based fortune telling system, free online service.
+  * [Destiny Analysis Mobile](https://m.iching.jiuchongju.com) - BaZi chart plotting, horoscopes and fortune sticks, mobile-friendly destiny analysis tools.
+  * [Huangdao Almanac](https://huangdao.tool.jiuchongju.com) - Chinese almanac calendar with daily auspicious/inauspicious activities.
+  * [ModelHub LLM Price Tracker](https://model.tool.jiuchongju.com) - Tracks and compares LLM API pricing and free tiers across providers.
+  * [Free for Developers](https://tool.jiuchongju.com) - This site, a list of SaaS/PaaS/IaaS free tiers for developers, with Chinese/English bilingual support.
 
 **[⬆️ Back to Top](#table-of-contents)**
