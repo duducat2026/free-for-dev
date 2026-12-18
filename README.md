@@ -1857,4 +1857,16 @@ Navigation of the Jiuchongju (jiuchongju.com) family of sites, covering Zhouyi d
   * [ModelHub LLM Price Tracker](https://model.tool.jiuchongju.com) - Tracks and compares LLM API pricing and free tiers across providers.
   * [Free for Developers](https://tool.jiuchongju.com) - This site, a list of SaaS/PaaS/IaaS free tiers for developers, with Chinese/English bilingual support.
 
+### Open Source Projects (GitHub)
+
+The following projects are open-sourced at [github.com/duducat2026](https://github.com/duducat2026). Stars and contributions are welcome:
+
+  * [Zhouyi Master Agent Skill](https://github.com/duducat2026/zhouyi-master-skill) - 49 metaphysics features (BaZi, Liu Yao, Qi Men Dun Jia, Zi Wei Dou Shu, etc.), compatible with ClawHub / Claude Skills / skills.sh.
+  * [Astro Master Agent Skill](https://github.com/duducat2026/astro-skill) - Natal chart plotting and horoscope agent skill, compatible with OpenClaw / ClawHub / Claude Skills.
+  * [Zhouyi Master DeepSeek Harness Plugin](https://github.com/duducat2026/dsh-zhouyi-master) - 49 metaphysics features via 36 MCP tools, BYOK supported.
+  * [Astro Master DeepSeek Harness Plugin](https://github.com/duducat2026/dsh-astro) - MCP bridge and SKILL.md for astrology charts.
+  * [Drama Mill](https://github.com/duducat2026/drama-mill) - Multi-tenant AI short-drama production platform: import a novel and get script, assets, storyboards, images, video and final cut in one pipeline, with pause/resume/retry on failures.
+  * [GEO Optimizer](https://github.com/duducat2026/geo-optimizer) - Open-source Generative Engine Optimization toolchain and multi-user platform: score your site across 11 AI search engines, LLM content generation, 6-platform export, rank monitoring. AGPL-3.0.
+  * [free-for-dev Bilingual Edition](https://github.com/duducat2026/free-for-dev) - Source of this list site, Chinese/English bilingual, self-hosted at tool.jiuchongju.com.
+
 **[⬆️ Back to Top](#table-of-contents)**

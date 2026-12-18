@@ -1855,4 +1855,16 @@
   * [ModelHub 大模型价格追踪](https://model.tool.jiuchongju.com) - 各大厂商大模型 API 价格与免费额度追踪对比。
   * [开发者免费资源大全](https://tool.jiuchongju.com) - 本站，面向开发者的 SaaS/PaaS/IaaS 免费层服务清单，支持中英文双语。
 
+### 开源项目（GitHub）
+
+以下项目开源在 [github.com/duducat2026](https://github.com/duducat2026)，欢迎 Star 与贡献：
+
+  * [周易大师 Agent Skill](https://github.com/duducat2026/zhouyi-master-skill) - 49 项易学功能（八字、六爻、奇门遁甲、紫微斗数等），兼容 ClawHub / Claude Skills / skills.sh。
+  * [星盘大师 Agent Skill](https://github.com/duducat2026/astro-skill) - 本命排盘与星座运势 Agent 技能，兼容 OpenClaw / ClawHub / Claude Skills。
+  * [周易大师 DeepSeek Harness 插件](https://github.com/duducat2026/dsh-zhouyi-master) - 36 个 MCP 工具承载 49 项易学功能，支持 BYOK。
+  * [星盘大师 DeepSeek Harness 插件](https://github.com/duducat2026/dsh-astro) - 星盘排盘 MCP 桥接与 SKILL.md。
+  * [Drama Mill 短剧工厂](https://github.com/duducat2026/drama-mill) - 多租户 AI 短剧自动化生产平台：导入小说，一键完成剧本→资产→分镜→图片→视频→成片，失败可暂停、续跑、重试。
+  * [GEO 生成式引擎优化](https://github.com/duducat2026/geo-optimizer) - 开源 GEO 工具链与多用户平台：评测网站在 11 个 AI 搜索引擎中的可见性，LLM 内容生成、6 平台导出、排名监控，AGPL-3.0。
+  * [free-for-dev 双语版](https://github.com/duducat2026/free-for-dev) - 本清单站点源码，中英文双语，自托管于 tool.jiuchongju.com。
+
 **[⬆️ 返回目录](#目录)**
